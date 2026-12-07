@@ -2,7 +2,7 @@
 
 [Overall project](../README.md) | [Phase 1 baseline](PHASE1_DESCRIPTION.md) | [Phase 2 scheduling](PHASE2_DESCRIPTION.md) | [Phase 3 Round-Robin](PHASE3_DESCRIPTION.md)
 
-Phase 4 adds a memory manager to the Phase 3 scheduler. Memory has 15,000 locations. Each arriving process gets one contiguous block of exactly the size it asks for (variable partitions), placed by **First-Fit** or **Worst-Fit**. When a process finishes, its block becomes a hole and neighbouring holes are merged. When no single hole can fit a waiting process but the free total can, memory is **compacted**. Everything from Phases 1–3 still works. All **125 tests pass**.
+Phase 4 adds a memory manager to the Phase 3 scheduler. Memory has 15,000 locations. Each arriving process gets one contiguous block of exactly the size it asks for (variable partitions), placed by **First-Fit** or **Worst-Fit**. When a process finishes, its block becomes a hole and neighbouring holes are merged. When no single hole can fit a waiting process but the free total can, memory is **compacted**. Everything from Phases 1–3 still works. All **126 tests pass**.
 
 Results on the three official Phase 4 data sets (penalty 1 cycle, quantum 3):
 
@@ -185,23 +185,24 @@ On `phase2_official` (P0 2000 @0, P1 4000 @1, P2 12000 @2, P3 500 @3, P4 500 @3)
   - **Run order**: one row per slice with the penalty cycles, start, finish, length and `starts at X, size Y`.
   - **Memory events**: allocations, waits (with the largest hole and free total), releases (with the holes after merging), and each `COMPACTION #n` with every move and the full `Memory now:` layout.
   - The results table gains **Memory** and **Location** rows. `6000->0` means Compaction moved the process.
-  - `Compactions: n (at cycle …)` after the context-switch line, and in the success message.
+  - `Compactions: n (at cycle …)` after the context-switch line.
+  - Every Phase 4 line fits an 80-column terminal. Long layouts wrap only between blocks.
 - The screen title reads `COM326 | PROJECT PHASE 4`.
 
 ## Data
 
 - [data/phase4_set1.txt](../data/phase4_set1.txt), [phase4_set2.txt](../data/phase4_set2.txt) and [phase4_set3.txt](../data/phase4_set3.txt) are the three data sets from the Phase 4 Moodle data file, one loadable file each. They have the same values as the older `dataset1–3.txt`.
-- `data/official/` holds an unchanged local copy of the Moodle data file for reference. It sits in a subfolder so the file picker does not list it (it is not loadable as-is), and it is git-ignored like the other handouts.
+- The original Moodle data file (with its explanatory text) is kept with the other handouts under `Assignment Specifications/`. It is not loadable as-is.
 
 ## Test coverage
 
-25 new tests (125 in total). The expected values are worked out by hand, not copied from program output.
+26 new tests (126 in total). The expected values are worked out by hand, not copied from program output.
 
 | Test file | Count | What it checks |
 | --- | ---: | --- |
 | `test_memory_manager.py` | 10 | One initial 15000 hole; First-Fit picks the lowest fitting hole; Worst-Fit picks the largest, lowest on a tie; exact fit removes the hole; merging on both sides and on one side; Compaction is needed only when the total fits but no hole does; Compaction moves blocks down in order and leaves one hole; layouts are snapshots; invalid rule/release rejected. After each change, blocks and holes must cover memory exactly once with no touching holes. |
 | `test_phase4_scheduler.py` | 11 | Data Set 1 FCFS (both fits) and RR: every slice, memory address, turnaround, Compaction cycle, moves and layout. A smaller process is placed while a larger one waits. First-Fit avoids Compaction by merging three holes where Worst-Fit compacts. Data Set 3, where the two rules place P7 differently and compact different processes. A small case where the two rules pick different holes. SJF never picks a process without memory. A replay check on every data set × algorithm × fit (no overlapping blocks, no needless Compaction, each process allocated and released once). Stored PCBs are never changed. No fit means Phase 3 results. Memory that all fits gives Phase 3 results. Memory over 15000 is rejected on load. |
-| `test_phase4_ui.py` | 4 | Through the real menu: Data Set 1's run-order rows, wait/allocate/release lines, the Compaction report with moves and new layout, Location row, totals and success message. First-Fit vs Worst-Fit on the Phase 2 data. Round-Robin asking for quantum then fit. The fit menu, the menu label and the Phase 4 title. |
+| `test_phase4_ui.py` | 5 | Through the real menu: Data Set 1's run-order rows, wait/allocate/release lines, the Compaction report with moves and new layout, Location row, totals and success message. First-Fit vs Worst-Fit on the Phase 2 data. Round-Robin asking for quantum then fit. The fit menu, the menu label and the Phase 4 title. Every line fits an 80-column terminal. |
 
 Changed existing tests:
 

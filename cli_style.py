@@ -175,20 +175,29 @@ def memory_events(events):
                   f"(starts at {event['start']}, size {event['size']}).")
         elif kind == "wait":
             print(f"{time} {pid} waits for memory: needs {event['size']}, "
-                  f"largest hole {event['largest']}, total free {event['free']}.")
+                  f"largest hole {event['largest']}, free {event['free']}.")
         elif kind == "release":
             holes = ", ".join(f"{span(h['start'], h['size'])} ({h['size']})"
                               for h in event["holes"])
-            print(f"{time} {pid} finished and released its memory. "
-                  f"Holes after merging: {holes}.")
+            # The holes go on their own line so the event stays within 78 columns.
+            print(f"{time} {pid} finished and released its memory.")
+            print(f"    Holes after merging: {holes}")
         else:
             count += 1
             print(styled(f"{time} COMPACTION #{count} for {pid}: needs {event['size']}, "
-                         f"{event['free']} free in total but the largest hole is "
-                         f"{event['largest']}.", "warning"))
+                         f"{event['free']} free, largest hole {event['largest']}.", "warning"))
             for move in event["moves"]:
                 print(f"    P{move['process_id']} moved {move['from']} -> {move['to']}")
-            print(f"    Memory now: {memory_layout(event['layout'])}")
+            # Wrap a long layout only between blocks, never inside "P3 2000-13999".
+            parts = memory_layout(event["layout"]).split(" | ")
+            line = "    Memory now: " + parts[0]
+            for part in parts[1:]:
+                if len(line) + len(" | " + part) > 78:
+                    print(line + " |")
+                    line = "        " + part
+                else:
+                    line += " | " + part
+            print(line)
 
 
 def timeline(slices):
