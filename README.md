@@ -4,7 +4,7 @@
 
 This project keeps process records and calculates how a single CPU would run them. Phase 1 provides the process manager. Phase 2 adds First-Come, First-Served (FCFS) and Shortest-Job-First (SJF) scheduling. Phase 3 adds Round-Robin (RR) scheduling with an adjustable time quantum, and applies and counts context-switch penalties in all three algorithms. Phase 4 adds contiguous memory allocation: a 15,000-location memory, First-Fit or Worst-Fit placement, merging of adjacent holes, and Compaction when needed. It is a simulation: it calculates clock times rather than launching real operating-system processes.
 
-All four phases are implemented in one application. All **125 automated tests pass**, including the original Phase 1 coverage. On official Phase 4 Data Set 1, FCFS with either First-Fit or Worst-Fit averages **11.25 cycles**, with **one Compaction at cycle 11**. Process 3 (12000) waits for memory until then. The separate phase guides explain which work belongs to each phase.
+All four phases are implemented in one application. All **126 automated tests pass**, including the original Phase 1 coverage. On official Phase 4 Data Set 1, FCFS with either First-Fit or Worst-Fit averages **11.25 cycles**, with **one Compaction at cycle 11**. Process 3 (12000) waits for memory until then. The separate phase guides explain which work belongs to each phase.
 
 ## Start here
 
@@ -66,7 +66,7 @@ Use a fresh copy name if `my_phase2_copy.txt` already exists. Do not overwrite t
 | Process collection | A list with unique IDs, shared-value checks, loading, editing, removal, and saving. | Supplies the current records to the scheduler without changing their order or values. | Unchanged. Scheduling works on copies, so the records are never modified. | Unchanged. |
 | User interface | Menu, file picker, colors, PCB table, narrow-window fallback, and pauses. | Algorithm selection, schedule table, averages, Phase 2 heading, and shared filename shortcuts for manual Load and Save. | Round-Robin choice, quantum prompt, wrapped timeline string, sideways results table, and context-switch count. | Memory-allocation prompt, run-order table with memory locations, memory event log with Compactions, Memory and Location result rows. |
 | Scheduling | No simulated execution. | FCFS and SJF, idle gaps, start/finish times, turnaround, and average turnaround. | One shared ready-queue loop for FCFS, SJF and Round-Robin, with the context-switch penalty paid before each start or resume. | A process may run only while it holds memory; waiting processes keep their queue place. |
-| Verification | 58 original tests and three supplied datasets. | 29 additional tests, the revised official dataset, and three small demonstration datasets. | 13 more tests (100 in total), the official Phase 3 dataset, and updated expected values that include the penalty. | 25 more tests (125 in total) and the three official Phase 4 data sets. |
+| Verification | 58 original tests and three supplied datasets. | 29 additional tests, the revised official dataset, and three small demonstration datasets. | 13 more tests (100 in total), the official Phase 3 dataset, and updated expected values that include the penalty. | 26 more tests (126 in total) and the three official Phase 4 data sets. |
 
 The [Phase 1 guide](docs/PHASE1_DESCRIPTION.md) explains the retained process-management features and labels the original menu and test counts as historical. Its code links open the current files. The [Phase 2 guide](docs/PHASE2_DESCRIPTION.md) identifies new functions and explains their calculations with examples. The [Phase 3 guide](docs/PHASE3_DESCRIPTION.md) explains Round-Robin, the penalty rules, and a worked trace of the official run. The [Phase 4 guide](docs/PHASE4_DESCRIPTION.md) explains memory allocation, hole merging, Compaction and a worked trace of Data Set 1.
 
@@ -146,7 +146,7 @@ Run from the project root:
 python3 -m unittest discover -s tests -v
 ```
 
-The completed implementation passes **125 test methods**:
+The completed implementation passes **126 test methods**:
 
 | Test file | Count | Main coverage |
 | --- | ---: | --- |
@@ -160,7 +160,7 @@ The completed implementation passes **125 test methods**:
 | `test_scheduling_ui.py` | 8 | Three algorithm choices, quantum and memory prompt validation and cancel, current-data changes, full menu runs, and pause/result feedback. |
 | `test_memory_manager.py` | 10 | First-Fit, Worst-Fit and its tie rule, exact fits, merging holes on one or both sides, when Compaction is needed, and Compaction moves. |
 | `test_phase4_scheduler.py` | 11 | Hand-calculated Data Set 1 runs (FCFS and RR), Compaction times and layouts, First-Fit vs Worst-Fit placement (including Data Set 3), merging avoiding Compaction, SJF skipping a waiting process, memory validity on every data set, unchanged records, and the 15000 limit. |
-| `test_phase4_ui.py` | 4 | Run-order table, memory events, Compaction report, Location row, both fits and Round-Robin through the menu. |
+| `test_phase4_ui.py` | 5 | Run-order table, memory events, Compaction report, Location row, both fits and Round-Robin through the menu, and 80-column output. |
 
 Real interactive checks cover the official runs, result pauses, unchanged View data, and narrow/no-color output. Screenshots for each phase are provided separately in that phase's submission documentation rather than duplicated inside the runnable source package.
 
@@ -173,4 +173,4 @@ Real interactive checks cover the official runs, result pauses, unchanged View d
 | `tests/` | The automated `unittest` suite. |
 | `docs/` | The Phase 1, Phase 2, Phase 3, and Phase 4 Markdown walkthroughs. |
 
-The Moodle handouts and official test-data attachments for Phases 1 to 4 are kept locally under `Assignment Specifications/` for reference, with a local copy of the Phase 4 data file in `data/official/` (not published). They are not runtime dependencies; the loadable numeric datasets are under `data/`.
+The Moodle handouts and official test-data attachments for Phases 1 to 4 are kept under `Assignment Specifications/` for reference (not published to GitHub). They are not runtime dependencies; the loadable numeric datasets are under `data/`.

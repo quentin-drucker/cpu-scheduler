@@ -351,8 +351,8 @@ def run_scheduler_from_input(manager):
     print(f"Context-switch penalty: {penalty} cycle(s) before each process starts or resumes.")
     if schedule["quantum"] is not None:
         print(f"Time quantum: {schedule['quantum']} cycles.")
-    print(f"Memory: {MEMORY_SIZE} locations (0-{MEMORY_SIZE - 1}), {fit}; "
-          "each process gets one contiguous block of exactly its size.")
+    print(f"Memory: {fit}, {MEMORY_SIZE} locations (0-{MEMORY_SIZE - 1}), "
+          "one exact-size block per process.")
     print("Timeline in CPU clock cycles (CS = context-switch penalty):")
     ui.timeline(schedule["slices"])
     print("\nRun order (Penalty = context-switch cycles before the run):")
@@ -372,9 +372,10 @@ def run_scheduler_from_input(manager):
 
     # The main loop remembers this result and supplies the usual Enter pause.
     # Scheduling does not save or change any of the original process records.
+    # Context switches and compactions are on the lines just above; keeping this
+    # summary short stops it wrapping in an ordinary terminal.
     ui.message(f"{name} with {fit} completed for {len(schedule['processes'])} processes. "
-               f"Average turnaround: {average:.2f} cycles. "
-               f"Context switches: {switches}. Compactions: {len(compactions)}.", "success")
+               f"Average turnaround: {average:.2f} cycles.", "success")
 
 
 def display_menu():

@@ -76,7 +76,7 @@ class SchedulingMenuTests(unittest.TestCase):
                     f"Context switches: {switches} ({switches} x 1 = {switches} "
                     "penalty cycles, including the first start)",
                     f"{short} with First-Fit completed for 6 processes. Average turnaround: "
-                    f"{average} cycles. Context switches: {switches}. Compactions: 0.",
+                    f"{average} cycles.",
                 ]
                 positions = [lines.index(text) for text in expected]
                 self.assertEqual(positions, sorted(positions))
