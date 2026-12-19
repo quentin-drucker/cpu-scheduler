@@ -174,3 +174,7 @@ Real interactive checks cover the official runs, result pauses, unchanged View d
 | `docs/` | The Phase 1, Phase 2, Phase 3, and Phase 4 Markdown walkthroughs. |
 
 The Moodle handouts and official test-data attachments for Phases 1 to 4 are kept under `Assignment Specifications/` for reference (not published to GitHub). They are not runtime dependencies; the loadable numeric datasets are under `data/`.
+
+## License
+
+[MIT](LICENSE). The official test datasets in `data/` come from the course and are not covered.
