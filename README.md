@@ -175,6 +175,6 @@ Real interactive checks cover the official runs, result pauses, unchanged View d
 
 The Moodle handouts and official test-data attachments for Phases 1 to 4 are kept under `Assignment Specifications/` for reference (not published to GitHub). They are not runtime dependencies; the loadable numeric datasets are under `data/`.
 
-## License
+## Credits
 
-[MIT](LICENSE). The official test datasets in `data/` come from the course and are not covered.
+The official test datasets in `data/` come from the course.
